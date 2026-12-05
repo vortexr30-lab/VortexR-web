@@ -1,99 +1,51 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#05070d">
-  <meta name="description" content="VORTEXR Studio: banners, miniaturas, logos y diseños digitales personalizados para creadores y comunidades gaming.">
-  <title>VORTEXR Studio | Tienda de diseños digitales</title>
-  <style>
-    :root{--bg:#05070d;--panel:#0b1423;--blue:#087bff;--cyan:#16d5ff;--white:#f4f8ff;--muted:#a8b5c8;--line:rgba(50,145,255,.22)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    .socialbar{background:#080e19;border-bottom:1px solid var(--line);font-size:12px}
-    .socialinner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;flex-wrap:wrap}
-    .socials{display:flex;gap:18px;flex-wrap:wrap}.socials a{color:#c9d8ec;font-weight:700}.socials a:hover{color:var(--cyan)}
-    .social-label{color:#6e8bab;letter-spacing:1.5px;font-weight:800}
-    header{border-bottom:1px solid var(--line);background:rgba(5,7,13,.95)}
-    .head{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-    .brand{font-size:25px;font-weight:1000;letter-spacing:2px}.brand span{color:var(--cyan);text-shadow:0 0 18px #078bff}
-    nav{display:flex;gap:24px;color:#c5d2e5;font-size:13px;font-weight:800}nav a:hover{color:var(--cyan)}
-    .contact{padding:12px 17px;border-radius:8px;background:linear-gradient(110deg,#075ce2,#08b9f5);font-size:12px;font-weight:900}
-    .hero{padding:76px 0 66px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(0,104,255,.24),transparent 65%)}
-    .eyebrow{font-size:11px;letter-spacing:4px;color:var(--cyan);font-weight:900}
-    h1{font-size:clamp(43px,8vw,82px);line-height:.98;letter-spacing:-3px;margin:17px 0}
-    h1 span{color:#168cff;text-shadow:0 0 30px #087bff66}
-    .hero p{max-width:640px;margin:18px auto 26px;color:var(--muted);font-size:16px;line-height:1.7}
-    .btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 21px;border-radius:8px;background:linear-gradient(110deg,#075ce2,#08b9f5);font-weight:900;font-size:13px;letter-spacing:.5px}
-    .section{padding:62px 0}.sectionhead{text-align:center;margin-bottom:32px}.kicker{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:900}
-    h2{font-size:clamp(29px,5vw,43px);margin:10px 0}.sectionhead p{color:var(--muted);line-height:1.6}
-    .products{display:grid;grid-template-columns:repeat( auto-fit,minmax(230px,1fr));gap:18px}
-    .product{border:1px solid var(--line);background:linear-gradient(145deg,#101d31,#080e18);border-radius:13px;overflow:hidden;transition:.2s}
-    .product:hover{transform:translateY(-5px);border-color:#168cff;box-shadow:0 12px 35px #006eff20}
-    .art{height:174px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#126bd0 0,#0a2445 38%,#070d18 75%)}
-    .art:before{content:"";position:absolute;width:170px;height:170px;border:2px solid #23caff;border-radius:50%;box-shadow:0 0 25px #087bff,inset 0 0 25px #087bff;transform:rotate(-25deg) scaleX(1.3)}
-    .art:after{content:"";position:absolute;width:110px;height:110px;border:9px solid transparent;border-top-color:#fff;border-left-color:#16bfff;border-radius:50%;filter:drop-shadow(0 0 8px #00aaff);transform:rotate(35deg)}
-    .art strong{z-index:1;font-size:23px;letter-spacing:2px;text-shadow:0 3px 15px #000;font-weight:1000}
-    .art.banner{background:linear-gradient(120deg,#06152a,#0756a9,#07101d)}.art.thumb{background:linear-gradient(130deg,#17103b,#075cb4,#07101d)}.art.logo{background:radial-gradient(circle,#123e70,#07101d 70%)}.art.profile{background:linear-gradient(135deg,#07101d,#092f58,#07101d)}.art.pack{background:linear-gradient(130deg,#07101d,#123d66,#10112a)}
-    .info{padding:19px}.info h3{margin:0 0 8px;font-size:18px}.info p{margin:0 0 17px;color:var(--muted);font-size:13px;line-height:1.6}
-    .order{display:block;text-align:center;padding:12px;border:1px solid #167de9;border-radius:7px;color:#d9efff;font-size:12px;font-weight:900}.order:hover{background:#087bff;color:white}
-    .how{background:#08111e;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}.step{padding:20px;border:1px solid var(--line);border-radius:10px;background:#0b1727}.step b{color:var(--cyan);font-size:13px}.step p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:0}
-    .callout{text-align:center;padding:52px 20px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at top,rgba(0,115,255,.2),transparent 70%),#091321}
-    .callout p{color:var(--muted);line-height:1.7;max-width:600px;margin:0 auto 22px}
-    footer{border-top:1px solid var(--line);padding:25px 0;color:#718198;font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:700px){nav{display:none}.head{height:66px}.socialinner{justify-content:center}.social-label{width:100%;text-align:center}.hero{padding:60px 0}.section{padding:48px 0}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05070d">
+<meta name="description" content="VORTEXR Studio: emojis, avatares, stickers y diseños digitales personalizados.">
+<title>VORTEXR Studio | Diseña tu estilo</title>
+<style>
+:root{--bg:#05070d;--panel:#0b1423;--blue:#087bff;--cyan:#16d5ff;--white:#f4f8ff;--muted:#a8b5c8;--line:rgba(50,145,255,.23)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+.socialbar{background:#080e19;border-bottom:1px solid var(--line);font-size:12px}.socialinner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;flex-wrap:wrap}.socials{display:flex;gap:18px;flex-wrap:wrap}.socials a{color:#c9d8ec;font-weight:800}.socials a:hover,nav a:hover{color:var(--cyan)}.social-label,.kicker,.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:900}
+header{border-bottom:1px solid var(--line);background:#070b13;position:sticky;top:0;z-index:5}.head{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:25px;font-weight:1000;letter-spacing:2px}.brand span,h1 span{color:var(--cyan);text-shadow:0 0 22px #087bff}.head nav{display:flex;gap:23px;font-size:12px;font-weight:900;color:#c5d2e5}.contact,.btn{display:inline-flex;justify-content:center;align-items:center;padding:13px 18px;border-radius:8px;background:linear-gradient(110deg,#075ce2,#08b9f5);font-size:12px;font-weight:900}
+.hero{padding:76px 0 68px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(0,104,255,.25),transparent 65%)}h1{font-size:clamp(43px,8vw,82px);line-height:.98;letter-spacing:-3px;margin:17px 0}.hero p,.sectionhead p{max-width:680px;margin:18px auto 25px;color:var(--muted);font-size:15px;line-height:1.7}
+.section{padding:62px 0}.sectionhead{text-align:center;margin-bottom:32px}.sectionhead h2{font-size:clamp(28px,5vw,42px);margin:10px 0}.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.product{border:1px solid var(--line);background:linear-gradient(145deg,#101d31,#080e18);border-radius:13px;overflow:hidden}.art{height:160px;display:grid;place-items:center;background:radial-gradient(circle,#126bd0,#07101d 72%);font-size:58px}.info{padding:19px}.info h3{margin:0 0 8px;font-size:18px}.info p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.6}.price{color:var(--cyan);font-size:14px;font-weight:900;margin:0 0 14px}.order{display:block;text-align:center;padding:12px;border:1px solid #167de9;border-radius:7px;color:#d9efff;font-size:12px;font-weight:900}.order:hover{background:#087bff}
+.lab{background:linear-gradient(180deg,#081321,#05070d);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.builder{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panel{background:#0b1423;border:1px solid var(--line);border-radius:14px;padding:22px}.panel h3{margin:0 0 8px}.hint{color:var(--muted);font-size:13px;line-height:1.6}.drop{display:grid;place-items:center;text-align:center;min-height:190px;border:1px dashed #278de9;border-radius:12px;background:#07101d;padding:18px;margin:16px 0;cursor:pointer}.drop input{max-width:100%;margin-top:12px}.drop img{display:none;max-width:140px;max-height:140px;object-fit:contain;border-radius:12px;margin:0 auto 10px}.field{display:block;margin:16px 0 7px;font-size:12px;font-weight:900;color:#dcecff}select,input[type=text]{width:100%;padding:12px;border-radius:8px;border:1px solid #24415f;background:#07101d;color:white}.packs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pack{padding:13px;border:1px solid #24415f;border-radius:9px;background:#07101d;cursor:pointer}.pack:has(input:checked){border-color:var(--cyan);background:#09213a}.pack input{accent-color:#078bff}.pack strong{display:block;margin-top:5px}.pack small{color:var(--muted)}.previewgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.emoji-preview{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:radial-gradient(circle,#123e70,#07101d 75%);display:grid;place-items:center;font-size:36px}.notice{font-size:12px;color:#9eb0c8;line-height:1.6;margin-top:14px}.status{display:none;margin-top:14px;padding:12px;border-radius:8px;background:#10243a;color:#cceaff;font-size:13px;line-height:1.5}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}.step{padding:20px;border:1px solid var(--line);border-radius:10px;background:#0b1727}.step b{color:var(--cyan);font-size:13px}.step p{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:0}.callout{text-align:center;padding:48px 20px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at top,rgba(0,115,255,.2),transparent 70%),#091321}.callout p{color:var(--muted);line-height:1.7;max-width:600px;margin:0 auto 22px}footer{border-top:1px solid var(--line);padding:25px 0;color:#718198;font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:720px){.head nav{display:none}.head{height:65px}.socialinner{justify-content:center}.social-label{width:100%;text-align:center}.hero{padding:58px 0}.section{padding:48px 0}.builder{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div class="socialbar"><div class="wrap socialinner">
-    <span class="social-label">ENCUENTRA A VORTEXR</span>
-    <div class="socials">
-      <a href="https://www.tiktok.com/@vortexr12" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
-      <a href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
-      <a href="https://www.roblox.com/search/users?keyword=Elogetta77369" target="_blank" rel="noopener noreferrer">ROBLOX ↗</a>
-    </div>
-  </div></div>
-  <header><div class="wrap head">
-    <a class="brand" href="#inicio">VORTEX<span>R</span></a>
-    <nav><a href="#tienda">TIENDA</a><a href="#encargos">CÓMO ENCARGAR</a></nav>
-    <a class="contact" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">HACER UN PEDIDO</a>
-  </div></header>
-
-  <main id="inicio">
-    <section class="hero"><div class="wrap">
-      <div class="eyebrow">VORTEXR STUDIO · DISEÑO DIGITAL</div>
-      <h1>DISEÑOS QUE<br><span>DESTACAN.</span></h1>
-      <p>Banners, miniaturas, logos y diseños personalizados para tus redes, canales y comunidades gaming. Dale una identidad propia a tu contenido.</p>
-      <a class="btn" href="#tienda">EXPLORAR DISEÑOS ↓</a>
-    </div></section>
-
-    <section class="section wrap" id="tienda">
-      <div class="sectionhead"><div class="kicker">CATÁLOGO VORTEXR</div><h2>¿QUÉ DISEÑO NECESITAS?</h2><p>Elige el tipo de diseño y cuéntanos qué tienes en mente.</p></div>
-      <div class="products">
-        <article class="product"><div class="art banner"><strong>YOUR CHANNEL</strong></div><div class="info"><h3>Banners</h3><p>Banners para YouTube, Twitch, Discord y perfiles de redes sociales.</p><a class="order" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">ENCARGAR BANNER ↗</a></div></article>
-        <article class="product"><div class="art thumb"><strong>NEW VIDEO</strong></div><div class="info"><h3>Miniaturas</h3><p>Miniaturas llamativas para vídeos de YouTube y contenido gaming.</p><a class="order" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">ENCARGAR MINIATURA ↗</a></div></article>
-        <article class="product"><div class="art logo"><strong>YOUR LOGO</strong></div><div class="info"><h3>Logos</h3><p>Un símbolo y una identidad visual para tu canal, equipo o comunidad.</p><a class="order" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">ENCARGAR LOGO ↗</a></div></article>
-        <article class="product"><div class="art profile"><strong>PROFILE</strong></div><div class="info"><h3>Fotos de perfil</h3><p>Avatares y fotos de perfil coordinadas con tu estilo y tus colores.</p><a class="order" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">ENCARGAR PERFIL ↗</a></div></article>
-        <article class="product"><div class="art pack"><strong>CREATOR PACK</strong></div><div class="info"><h3>Pack para creadores</h3><p>Un conjunto de diseños a juego para que todas tus redes tengan la misma imagen.</p><a class="order" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">PEDIR UN PACK ↗</a></div></article>
-      </div>
-    </section>
-
-    <section class="section how" id="encargos"><div class="wrap">
-      <div class="sectionhead"><div class="kicker">SENCILLO Y DIRECTO</div><h2>¿CÓMO HACER UN PEDIDO?</h2><p>Por ahora, los encargos se hablan directamente por Discord.</p></div>
-      <div class="steps">
-        <div class="step"><b>01 · ELIGE</b><p>Escoge el banner, miniatura, logo o pack que necesitas.</p></div>
-        <div class="step"><b>02 · CUÉNTANOS</b><p>Entra en nuestro Discord y explica tu idea, colores y texto.</p></div>
-        <div class="step"><b>03 · CONFIRMA</b><p>Te explicaremos el precio, los detalles y el plazo antes de empezar.</p></div>
-      </div>
-    </div></section>
-
-    <section class="section wrap"><div class="callout">
-      <div class="kicker">¿TIENES UNA IDEA?</div><h2>VAMOS A CREARLA.</h2>
-      <p>Cuéntanos qué diseño buscas y trabajaremos para darle forma. Si necesitas algo diferente, también puedes consultarlo.</p>
-      <a class="btn" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">HABLAR POR DISCORD ↗</a>
-    </div></section>
-  </main>
-  <footer><div class="wrap foot"><span>© 2026 VORTEXR STUDIO</span><span>DISEÑO DIGITAL · GAMING · CREATIVIDAD</span></div></footer>
-</body>
-</html>
+<div class="socialbar"><div class="wrap socialinner"><span class="social-label">ENCUENTRA A VORTEXR</span><div class="socials"><a href="https://www.tiktok.com/@vortexr12" target="_blank" rel="noopener">TIKTOK ↗</a><a href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener">DISCORD ↗</a><a href="https://www.roblox.com/search/users?keyword=Elogetta77369" target="_blank" rel="noopener">ROBLOX ↗</a></div></div></div>
+<header><div class="wrap head"><a class="brand" href="#inicio">VORTEX<span>R</span></a><nav><a href="#tienda">TIENDA</a><a href="#emoji-lab">EMOJI LAB</a><a href="#como-funciona">CÓMO FUNCIONA</a></nav><a class="contact" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener">CONTACTAR</a></div></header>
+<main id="inicio">
+<section class="hero"><div class="wrap"><div class="eyebrow">VORTEXR STUDIO · CREACIÓN DIGITAL</div><h1>TU ESTILO.<br><span>TUS REGLAS.</span></h1><p>Convierte tus ideas, fotos y personajes en emojis, avatares y stickers únicos. Diseños personalizados para destacar en Discord y tus redes.</p><a class="btn" href="#tienda">EXPLORAR LA TIENDA ↓</a></div></section>
+<section class="section wrap" id="tienda"><div class="sectionhead"><div class="kicker">CATÁLOGO VORTEXR</div><h2>ELIGE TU CREACIÓN</h2><p>Productos digitales personalizados para darle personalidad a tus comunidades y perfiles.</p></div>
+<div class="products">
+<article class="product"><div class="art">😎🔥😂</div><div class="info"><h3>Emojis para Discord</h3><p>Expresiones y reacciones personalizadas a partir de una imagen que tengas permiso para usar.</p><div class="price">5 emojis · 0,50 €<br>10 emojis · 1,00 €</div><a class="order" href="#emoji-lab">CREAR MIS EMOJIS ↓</a></div></article>
+<article class="product"><div class="art">🧑‍🎤</div><div class="info"><h3>Avatares personalizados</h3><p>Un avatar digital con tu estilo, colores y ambiente favorito para tus perfiles.</p><div class="price">Precio según diseño</div><a class="order" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener">PEDIR AVATAR ↗</a></div></article>
+<article class="product"><div class="art">✨🐱💬</div><div class="info"><h3>Stickers personalizados</h3><p>Stickers originales para chats, comunidades y redes, creados a partir de tu idea.</p><div class="price">Precio según pack</div><a class="order" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener">PEDIR STICKERS ↗</a></div></article>
+<article class="product"><div class="art">🌀</div><div class="info"><h3>Banners y diseños</h3><p>Diseños para canales, servidores y perfiles con la identidad visual que elijas.</p><div class="price">Precio según diseño</div><a class="order" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener">ENCARGAR DISEÑO ↗</a></div></article>
+</div></section>
+<section class="section lab" id="emoji-lab"><div class="wrap"><div class="sectionhead"><div class="kicker">VORTEXR EMOJI LAB</div><h2>CREA TU PACK DE EMOJIS</h2><p>Prepara tu idea y elige el tamaño del pack. Esta es una primera versión de la herramienta: la generación automática con IA y el pago online todavía no están conectados.</p></div>
+<div class="builder">
+<div class="panel"><h3>01 · Tu imagen</h3><p class="hint">Sube una imagen propia o que tengas permiso para utilizar. La vista previa se muestra en tu navegador.</p>
+<label class="drop" for="photo"><img id="photoPreview" alt="Vista previa de tu imagen"><span id="uploadText">📤<br><strong>Selecciona tu imagen</strong><br><small>PNG, JPG o WEBP</small></span><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label class="field" for="style">Estilo de los emojis</label><select id="style"><option>Gaming / streamer</option><option>Cartoon</option><option>Anime inspirado en un estilo original</option><option>Simple y minimalista</option><option>Memes y reacciones</option></select>
+<label class="field">Elige tu pack</label><div class="packs"><label class="pack"><input type="radio" name="pack" value="5" checked> <strong>5 emojis</strong><small>0,50 €</small></label><label class="pack"><input type="radio" name="pack" value="10"> <strong>10 emojis</strong><small>1,00 €</small></label></div>
+<label class="field" for="idea">¿Qué expresiones quieres?</label><input id="idea" type="text" placeholder="Ej. feliz, enfadado, sorprendido...">
+<button class="btn" id="prepare" type="button" style="border:0;width:100%;margin-top:18px;cursor:pointer">PREPARAR MI PACK</button>
+<div class="status" id="status" role="status"></div>
+<p class="notice">No se envía ni se guarda tu imagen desde esta página. No subas fotos de otras personas sin su permiso.</p></div>
+<div class="panel"><h3>02 · Vista previa del pack</h3><p class="hint">Así podría verse una colección de reacciones. Los iconos son una muestra visual, no son todavía el resultado generado a partir de tu foto.</p><div class="previewgrid" id="previewGrid"><div class="emoji-preview">😄</div><div class="emoji-preview">😎</div><div class="emoji-preview">😂</div><div class="emoji-preview">😮</div><div class="emoji-preview">🔥</div><div class="emoji-preview">❤️</div></div><p class="notice">Cuando conectemos el motor de IA, aquí aparecerán tus emojis finales y podrás revisarlos antes de descargar el pack.</p><a class="order" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener">CONSULTAR UN PEDIDO POR DISCORD ↗</a></div>
+</div></div></section>
+<section class="section how" id="como-funciona"><div class="wrap"><div class="sectionhead"><div class="kicker">TU IDEA, PASO A PASO</div><h2>¿CÓMO FUNCIONARÁ?</h2><p>El proceso previsto para la herramienta completa.</p></div><div class="steps"><div class="step"><b>01 · SUBE</b><p>Selecciona una imagen que sea tuya o que tengas permiso para transformar.</p></div><div class="step"><b>02 · PERSONALIZA</b><p>Elige el estilo, el número de emojis y las expresiones que quieres.</p></div><div class="step"><b>03 · REVISA</b><p>La herramienta de IA generará varias opciones para que puedas revisarlas.</p></div><div class="step"><b>04 · DESCARGA</b><p>En la versión completa podrás descargar el pack en archivos listos para usar.</p></div></div></div></section>
+<section class="section wrap"><div class="callout"><div class="kicker">VORTEXR STUDIO</div><h2>¿TIENES OTRA IDEA?</h2><p>Si quieres un avatar, stickers o un diseño diferente, cuéntanos qué necesitas y lo hablamos.</p><a class="btn" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener">HABLAR POR DISCORD ↗</a></div></section>
+</main><footer><div class="wrap foot"><span>© 2026 VORTEXR STUDIO</span><span>DISEÑO DIGITAL · GAMING · CREATIVIDAD</span></div></footer>
+<script>
+const photo=document.getElementById('photo'), preview=document.getElementById('photoPreview'), uploadText=document.getElementById('uploadText'), statusBox=document.getElementById('status');
+photo.addEventListener('change',()=>{const file=photo.files&&photo.files[0];if(!file)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)){statusBox.style.display='block';statusBox.textContent='Formato no compatible. Elige una imagen PNG, JPG o WEBP.';photo.value='';return;}const url=URL.createObjectURL(file);preview.src=url;preview.style.display='block';uploadText.style.display='none';statusBox.style.display='none';});
+document.getElementById('prepare').addEventListener('click',()=>{const file=photo.files&&photo.files[0];const pack=document.querySelector('input[name="pack"]:checked').value;const style=document.getElementById('style').value;const idea=document.getElementById('idea').value.trim();statusBox.style.display='block';statusBox.textContent=file?'Imagen seleccionada. Pack elegido: '+pack+' emojis ('+(pack==='5'?'0,50':'1,00')+' €). Estilo: '+style+'. '+(idea?'Expresiones: '+idea+'. ':'')+'La generación con IA y el pago aún no están activos. Puedes consultar el encargo en Discord.':'Primero selecciona una imagen para preparar tu pack.');});
+</script>
+</body></html>
