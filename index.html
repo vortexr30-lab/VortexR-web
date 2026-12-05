@@ -3,98 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="VortexR Gaming Community: Roblox, TikTok y Discord.">
-  <title>VortexR | Gaming Community</title>
+  <meta name="theme-color" content="#05070d">
+  <meta name="description" content="VORTEXR: gaming, creatividad, tecnología y comunidad. Entra en el universo VortexR.">
+  <title>VORTEXR — Enter the vortex</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #080817, #171044, #071b35);
-      color: white;
-      text-align: center;
-      min-height: 100vh;
-    }
-    header { padding: 65px 20px 35px; }
-    h1 {
-      font-size: clamp(42px, 9vw, 58px);
-      margin: 0;
-      color: #8c7bff;
-      text-shadow: 0 0 25px #654aff;
-    }
-    header p { color: #c7c4e8; font-size: 18px; letter-spacing: 3px; }
-    main { max-width: 750px; margin: auto; padding: 20px; }
-    h2 { color: #a99aff; }
-    .description { line-height: 1.7; color: #d5d4e8; }
-    .links { display: grid; gap: 18px; margin: 35px 0; }
-    .btn {
-      display: block;
-      padding: 19px;
-      border-radius: 14px;
-      text-decoration: none;
-      color: white;
-      font-size: 19px;
-      font-weight: bold;
-      background: linear-gradient(90deg, #5142c9, #247bd5);
-      box-shadow: 0 0 18px #5142c966;
-      transition: transform .2s;
-    }
-    .btn:hover { transform: scale(1.03); }
-    .discord { background: linear-gradient(90deg, #5865F2, #3946bd); }
-    .tiktok { background: linear-gradient(90deg, #e53175, #8d35b9); }
-    .roblox { background: linear-gradient(90deg, #30343d, #626b7a); }
-    footer {
-      padding: 25px;
-      margin-top: 40px;
-      color: #aaa8c7;
-      border-top: 1px solid #38305e;
-    }
+    :root{--bg:#05070d;--panel:#0b1220;--blue:#087bff;--cyan:#16d5ff;--muted:#a8b5c8;--line:rgba(50,145,255,.2);--white:#f4f8ff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    .top-glow{position:absolute;inset:0 0 auto;height:720px;pointer-events:none;background:radial-gradient(ellipse at 50% 5%,rgba(0,104,255,.23),transparent 58%)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,7,13,.88);backdrop-filter:blur(14px);z-index:10}
+    .brand{font-weight:1000;letter-spacing:2px;font-size:23px}.brand span{color:var(--cyan);text-shadow:0 0 18px #078bff}
+    .navlinks{display:flex;gap:25px;color:#c5d2e5;font-size:13px;font-weight:700}.navlinks a:hover{color:var(--cyan)}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:8px;background:linear-gradient(110deg,#075ce2,#08b9f5);font-weight:900;font-size:13px;letter-spacing:.5px;box-shadow:0 0 25px rgba(0,119,255,.22);transition:.2s}
+    .button:hover,.nav-cta:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(0,160,255,.4)}
+    .hero{min-height:640px;display:grid;place-items:center;text-align:center;position:relative;padding:90px 0 75px}
+    .orb{width:180px;height:180px;border:2px solid rgba(0,173,255,.8);border-radius:50%;margin:0 auto 30px;position:relative;box-shadow:0 0 35px #006eff66,inset 0 0 30px #006eff44;transform:rotate(-25deg)}
+    .orb:before,.orb:after{content:"";position:absolute;inset:17px;border:9px solid transparent;border-top-color:#13cfff;border-left-color:#087bff;border-radius:50%;transform:rotate(35deg);filter:drop-shadow(0 0 9px #009dff)}
+    .orb:after{inset:39px;border-width:7px;transform:rotate(190deg);border-top-color:#fff;border-left-color:#087bff}
+    .eyebrow{font-size:11px;letter-spacing:4px;color:var(--cyan);font-weight:900}
+    h1{font-size:clamp(54px,10vw,112px);line-height:.92;letter-spacing:-5px;margin:17px 0;text-shadow:0 0 38px #087bff55;font-weight:1000}
+    h1 span{color:#168cff}.hero p{max-width:620px;margin:22px auto 30px;color:var(--muted);font-size:17px;line-height:1.75}
+    .actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}.button.secondary{background:transparent;border:1px solid #197cff;color:#dcecff;box-shadow:none}
+    .scroll{margin-top:60px;color:#6f87a6;font-size:10px;letter-spacing:3px}
+    section{padding:82px 0;position:relative}.section-head{text-align:center;margin-bottom:38px}.kicker{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:3px}
+    h2{font-size:clamp(30px,5vw,46px);margin:12px 0;font-weight:950;letter-spacing:-1.5px}.section-head p{color:var(--muted);max-width:600px;margin:0 auto;line-height:1.7}
+    .grid{display:grid;grid-template-columns:repeat( auto-fit,minmax(210px,1fr));gap:16px}
+    .card{background:linear-gradient(145deg,rgba(13,28,49,.95),rgba(7,12,22,.95));border:1px solid var(--line);border-radius:14px;padding:25px;min-height:220px;transition:.22s;position:relative;overflow:hidden}
+    .card:after{content:"";position:absolute;width:130px;height:130px;right:-65px;bottom:-75px;border-radius:50%;background:#087bff33;filter:blur(18px)}
+    .card:hover{transform:translateY(-5px);border-color:#168cff;box-shadow:0 12px 35px #006eff20}
+    .num{font-size:11px;color:#168cff;letter-spacing:2px;font-weight:900}.symbol{font-size:28px;margin:20px 0 12px;color:#29caff}
+    .card h3{margin:0 0 9px;font-size:18px;letter-spacing:.6px}.card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+    .community{background:linear-gradient(120deg,#07172b,#071020 55%,#061a31);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+    .community-box{max-width:760px;margin:auto}.community p{color:var(--muted);line-height:1.8}
+    .socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:27px}.socials a{border:1px solid #1c4d83;background:#09172a;padding:13px 20px;border-radius:8px;font-size:13px;font-weight:900}.socials a:hover{border-color:var(--cyan);color:var(--cyan)}
+    .live-tag{display:inline-block;padding:6px 10px;border:1px solid #176fbd;border-radius:30px;color:#6ecbff;font-size:10px;font-weight:900;letter-spacing:2px;margin-bottom:10px}
+    footer{padding:28px 0;color:#718198;font-size:12px;border-top:1px solid var(--line)}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:700px){.navlinks{display:none}.hero{min-height:570px;padding-top:65px}h1{letter-spacing:-3px}.orb{width:145px;height:145px}section{padding:65px 0}.card{min-height:190px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
-  <header>
-    <h1>VORTEXR</h1>
-    <p>GAMING COMMUNITY</p>
+  <div class="top-glow"></div>
+  <nav class="wrap">
+    <a class="brand" href="#inicio">VORTEX<span>R</span></a>
+    <div class="navlinks"><a href="#universo">UNIVERSO</a><a href="#comunidad">COMUNIDAD</a><a href="#live">LIVE</a></div>
+    <a class="nav-cta" href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">ÚNETE</a>
+  </nav>
+
+  <header class="hero wrap" id="inicio">
+    <div>
+      <div class="orb" aria-hidden="true"></div>
+      <div class="eyebrow">GAMING · CREATIVIDAD · TECNOLOGÍA</div>
+      <h1>ENTER THE<br><span>VORTEX.</span></h1>
+      <p>Mucho más que gaming. Un universo donde los videojuegos, el diseño y la tecnología se unen. Esto es VORTEXR.</p>
+      <div class="actions">
+        <a class="button" href="#universo">EXPLORAR VORTEXR</a>
+        <a class="button secondary" href="https://www.tiktok.com/@vortexr12" target="_blank" rel="noopener noreferrer">VER TIKTOK ↗</a>
+      </div>
+      <div class="scroll">DESLIZA PARA DESCUBRIR · ↓</div>
+    </div>
   </header>
 
   <main>
-    <h2>¡Bienvenido a VortexR!</h2>
-    <p class="description">
-      ¡Hola! Soy VortexR, creador de contenido de Roblox.
-      Aquí encontrarás mis redes sociales, mi perfil de Roblox
-      y mi comunidad de Discord.
-      ¡Únete y forma parte de la aventura!
-    </p>
+    <section id="universo">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">UN SOLO UNIVERSO · MUCHAS IDEAS</div><h2>DESCUBRE VORTEXR</h2><p>Cinco áreas, una misma identidad. Explora lo que estamos construyendo.</p></div>
+        <div class="grid">
+          <article class="card"><div class="num">01 / PLAY</div><div class="symbol">◈</div><h3>VORTEXR GAMING</h3><p>Videojuegos, Roblox, retos, novedades y contenido para la comunidad gamer.</p></article>
+          <article class="card"><div class="num">02 / CREATE</div><div class="symbol">✳</div><h3>VORTEXR STUDIO</h3><p>Diseño creativo: miniaturas, banners, logos y gráficos para creadores.</p></article>
+          <article class="card"><div class="num">03 / EXPLORE</div><div class="symbol">⌘</div><h3>VORTEXR TECH</h3><p> Tecnología, herramientas digitales, inteligencia artificial y tutoriales.</p></article>
+          <article class="card"><div class="num">04 / BUILD</div><div class="symbol">▧</div><h3>VORTEXR DIGITAL</h3><p>Recursos, plantillas y proyectos digitales creados para inspirar y ayudar.</p></article>
+          <article class="card" id="live"><div class="num">05 / CONNECT</div><div class="symbol">◉</div><span class="live-tag">EN PREPARACIÓN</span><h3>VORTEXR LIVE</h3><p>El futuro espacio para directos, eventos y momentos en comunidad.</p></article>
+        </div>
+      </div>
+    </section>
 
-    <div class="links">
-      <a class="btn roblox"
-         href="https://www.roblox.com/search/users?keyword=Elogetta77369"
-         target="_blank" rel="noopener noreferrer">
-        🎮 AGREGAR EN ROBLOX
-      </a>
-
-      <a class="btn tiktok"
-         href="https://www.tiktok.com/@vortexr12"
-         target="_blank" rel="noopener noreferrer">
-        🎵 SEGUIR EN TIKTOK
-      </a>
-
-      <a class="btn discord"
-         href="https://discord.gg/cZ4bzWXzc"
-         target="_blank" rel="noopener noreferrer">
-        💬 UNIRSE A DISCORD
-      </a>
-    </div>
-
-    <h2>¡Forma parte de la comunidad!</h2>
-    <p class="description">
-      Comparte ideas, habla de Roblox y disfruta
-      con otros miembros de VortexR Community.
-    </p>
+    <section class="community" id="comunidad">
+      <div class="wrap community-box">
+        <div class="kicker">NO TE QUEDES FUERA</div>
+        <h2>ENTRA EN LA COMUNIDAD</h2>
+        <p>VortexR crece con las personas que forman parte de él. Síguenos, comparte tus ideas y descubre las novedades en nuestras redes.</p>
+        <div class="socials">
+          <a href="https://discord.gg/cZ4bzWXzc" target="_blank" rel="noopener noreferrer">DISCORD ↗</a>
+          <a href="https://www.tiktok.com/@vortexr12" target="_blank" rel="noopener noreferrer">TIKTOK ↗</a>
+          <a href="https://www.roblox.com/search/users?keyword=Elogetta77369" target="_blank" rel="noopener noreferrer">ROBLOX ↗</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    © 2026 VortexR Community | Todos los derechos reservados
-  </footer>
+  <footer><div class="wrap foot"><span>© 2026 VORTEXR. TODOS LOS DERECHOS RESERVADOS.</span><span>BUILT TO CREATE. MADE TO PLAY.</span></div></footer>
 </body>
 </html>
