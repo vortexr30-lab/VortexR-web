@@ -26,12 +26,62 @@
 const WORKER_URL="https://vortexria.vortexr30.workers.dev/";
 const $=id=>document.getElementById(id),photo=$('photo'),preview=$('photoPreview'),uploadText=$('uploadText'),statusBox=$('status'),tool=$('toolType'),packOptions=$('packOptions'),heading=$('toolHeading'),grid=$('previewGrid');
 const titles={emoji:'CREA TU PACK DE EMOJIS',avatar:'CREA TU AVATAR',sticker:'CREA TUS STICKERS',banner:'DISEÑA TU BANNER'};
-function chooseTool(v){tool.value=v;heading.textContent=titles[v];packOptions.style.display=v==='emoji'?'block':'none';$('idea').placeholder=v==='banner'?'Texto para tu banner':v==='avatar'?'Nombre o texto opcional':'Expresiones separadas por comas';statusBox.style.display='none'}
+function chooseTool(v){tool.value=v;heading.textContent=titles[v];packOptions.style.display=v==='emoji'?'block':'none';const simple=v==='emoji'||v==='sticker';$('style').disabled=simple;$('style').previousElementSibling.style.display=simple?'none':'block';$('idea').placeholder=v==='banner'?'Texto para tu banner':v==='avatar'?'Nombre o texto opcional':v==='sticker'?'Expresiones opcionales (separadas por comas)':'Expresiones del pack (separadas por comas)';statusBox.style.display='none'}
 document.querySelectorAll('.tool-link').forEach(a=>a.addEventListener('click',()=>chooseTool(a.dataset.tool)));tool.addEventListener('change',()=>chooseTool(tool.value));
 photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>10*1024*1024){statusBox.style.display='block';statusBox.textContent='Usa una imagen PNG, JPG o WEBP de máximo 10 MB.';photo.value='';return}preview.src=URL.createObjectURL(f);preview.style.display='block';uploadText.style.display='none';statusBox.style.display='none'});
 function safeName(s){return (s||'vortexr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').slice(0,24)||'vortexr'}
 async function prepareReferenceImage(file){const bitmap=await createImageBitmap(file);const scale=Math.min(1,500/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('No se pudo preparar la imagen')), 'image/png'))}async function generateWithAI(prompt,file){const reference=await prepareReferenceImage(file);const form=new FormData();form.append('prompt',prompt);form.append('image',reference,'reference.png');const response=await fetch(WORKER_URL,{method:'POST',body:form});if(!response.ok){let message='Error del servidor IA ('+response.status+')';try{const data=await response.json();message=data.detail||data.error||message}catch{}throw new Error(message)}const blob=await response.blob();if(!blob.type.startsWith('image/'))throw new Error('El Worker no ha devuelto una imagen válida');return blob}
 function showCreated(blob,name,kind){const url=URL.createObjectURL(blob),card=document.createElement('div'),img=document.createElement('img'),a=document.createElement('a');card.className='created';img.src=url;img.alt=name;img.style.aspectRatio=kind==='banner'?'3 / 1':'1';img.style.objectFit='contain';a.href=url;a.download=name+'.png';a.textContent='DESCARGAR PNG';card.append(img,a);grid.append(card)}
-function makePrompt(kind,detail,expression,index,total){const style=$('style').value;const styles={neon:'electric blue neon gaming aesthetic',dark:'dark premium gaming aesthetic',light:'bright clean polished aesthetic',pink:'vibrant pink neon aesthetic'};const base='Use the uploaded image as the visual reference. Transform its main subject into a polished original digital illustration, not a simple photo crop. Style: '+styles[style]+'. High quality, clean composition, strong readable silhouette.';if(kind==='emoji')return base+' Create ONE Discord-style cartoon/anime emoji of the same subject, with a clearly '+expression+' facial expression. Head and shoulders, centered, expressive face, thick clean outline, simple uncluttered pale background, no words, no letters, square composition. This is emoji '+(index+1)+' of '+total+'.';if(kind==='avatar')return base+' Create a distinctive gaming profile avatar based on the person or character in the uploaded image. Keep the key visual identity, stylize as high-quality anime/cartoon art, centered head and shoulders, dramatic but friendly lighting, square profile composition. '+(detail?'Include this small text only if it fits naturally: '+detail+'.':'No text.');if(kind==='sticker')return base+' Create ONE standalone cute expressive sticker based on the uploaded subject. Sticker illustration with a bold white die-cut border, full subject visible, centered, simple uncluttered background, no text unless specified. Expression or theme: '+(expression||'excited and friendly')+'.';return base+' Create a professional wide gaming channel banner design inspired by the uploaded image. Include the subject on the right and clear empty space on the left. '+(detail?'Main text: '+detail+'.':'Main text: VORTEXR.')+' Landscape banner composition, no extra small text.'}
-$('create').addEventListener('click',async()=>{const file=photo.files&&photo.files[0];if(!file){statusBox.style.display='block';statusBox.textContent='Primero selecciona una imagen.';return}const button=$('create');button.disabled=true;button.textContent='GENERANDO...';statusBox.style.display='block';grid.innerHTML='';try{const kind=tool.value,detail=$('idea').value.trim(),base=safeName(detail||'vortexr');let expressions=['FELIZ','ENFADADO','SORPRENDIDO','RIENDO','TRISTE','WOW','GG','HYPE','NO','YES'];let total=1;if(kind==='emoji'){total=Number(document.querySelector('input[name="pack"]:checked').value);if(detail){const typed=detail.split(',').map(s=>s.trim()).filter(Boolean);if(typed.length)expressions=typed} }else if(kind==='sticker'){expressions=detail?detail.split(',').map(s=>s.trim()).filter(Boolean):['HOLA','WOW','GG','LOL','GRACIAS'];total=Math.min(expressions.length,5)}for(let i=0;i<total;i++){const expression=(kind==='emoji'||kind==='sticker')?expressions[i%expressions.length]:'';statusBox.textContent='Generando con FLUX.2: '+(i+1)+' de '+total+'. No cierres esta página.';const prompt=makePrompt(kind,detail,expression,i,total);const blob=await generateWithAI(prompt,file);showCreated(blob,base+'_'+kind+'_'+String(i+1).padStart(2,'0'),kind)}statusBox.textContent='¡Terminado! Se han generado '+total+' imagen(es) con IA. Pulsa DESCARGAR PNG para guardarlas.';$('mis-creaciones').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){statusBox.textContent='No se pudo completar la generación: '+e.message+'. Comprueba que el Worker esté implementado y que tenga la vinculación AI.'}finally{button.disabled=false;button.textContent='GENERAR CON IA'}});
+function makePrompt(kind,detail,expression,index,total){
+const style=$('style').value;
+const styles={neon:'electric blue accents',dark:'dark premium gaming accents',light:'bright clean accents',pink:'vibrant pink accents'};
+const base='Use the uploaded photo as the identity reference. Keep the same recognizable person: preserve their main facial features, hairstyle, skin tone and distinctive clothing. Transform them into a polished anime/cartoon sticker illustration, not a photo filter and not a realistic photograph. Consistent character design, clean expressive line art, attractive professional digital illustration.';
+if(kind==='emoji'||kind==='sticker'){
+const rows=kind==='emoji'?4:3,cols=3;
+const labels=kind==='emoji'?['HAPPY','ANGRY','SURPRISED','LAUGHING','SAD','WOW','GG','EXCITED','LOVE','SLEEPY','CRYING','COOL']:['HAPPY','LAUGHING','ANGRY','SURPRISED','SAD','LOVE','WOW','SLEEPY','COOL'];
+const chosen=detail?detail.split(',').map(s=>s.trim()).filter(Boolean):labels;
+return base+' Create ONE clean contact sheet containing EXACTLY '+rows+' rows and '+cols+' columns ('+(rows*cols)+' stickers total). Every cell must contain the SAME character in a different clear facial expression or simple pose. Expressions in reading order: '+chosen.slice(0,rows*cols).join(', ')+'. Each sticker must be fully inside its own equal-sized cell, centered, head and shoulders, with a thick neat white die-cut sticker outline. Keep the same face, hair, outfit, proportions, line style and colors in all cells. Plain uniform very light background in every cell. No captions, no letters, no words, no logos, no extra people, no overlapping stickers, no decorative panels, no grid lines. Make the rows and columns evenly aligned so each cell can be cropped separately. '+(kind==='emoji'?'Discord emoji pack style, bold readable expressions.':'Premium digital sticker pack style, cute expressive anime/cartoon look.');
+}
+if(kind==='avatar')return base+' Create a distinctive gaming profile avatar based on the uploaded person. '+styles[style]+'. Centered head and shoulders, polished anime/cartoon art, strong readable silhouette, square composition. '+(detail?'Optional small text: '+detail+'.':'No text.');
+return base+' Create a professional wide gaming channel banner inspired by the uploaded image. '+styles[style]+'. Place the subject on the right and leave clear space on the left. '+(detail?'Main text: '+detail+'.':'Main text: VORTEXR.')+' Wide landscape composition, no extra small text.';
+}
+async function splitStickerSheet(blob,cols,rows,count,baseName,kind){
+const bitmap=await createImageBitmap(blob),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+const cellW=bitmap.width/cols,cellH=bitmap.height/rows;
+for(let i=0;i<count;i++){
+const col=i%cols,row=Math.floor(i/cols);
+const insetX=cellW*0.055,insetY=cellH*0.055;
+const sx=Math.round(col*cellW+insetX),sy=Math.round(row*cellH+insetY);
+const sw=Math.round(cellW-2*insetX),sh=Math.round(cellH-2*insetY);
+canvas.width=512;canvas.height=512;ctx.clearRect(0,0,512,512);
+const scale=Math.min(480/sw,480/sh),dw=sw*scale,dh=sh*scale;
+ctx.drawImage(bitmap,sx,sy,sw,sh,(512-dw)/2,(512-dh)/2,dw,dh);
+const part=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('No se pudo separar un sticker')),'image/png'));
+showCreated(part,baseName+'_'+kind+'_'+String(i+1).padStart(2,'0'),kind);
+}
+bitmap.close();
+}
+$('create').addEventListener('click',async()=>{
+const file=photo.files&&photo.files[0];if(!file){statusBox.style.display='block';statusBox.textContent='Primero selecciona una imagen.';return}
+const button=$('create');button.disabled=true;button.textContent='GENERANDO...';statusBox.style.display='block';grid.innerHTML='';
+try{
+const kind=tool.value,detail=$('idea').value.trim(),base=safeName(detail||'vortexr');
+if(kind==='emoji'||kind==='sticker'){
+const expressions=detail?detail.split(',').map(s=>s.trim()).filter(Boolean):[];
+const count=kind==='emoji'?Number(document.querySelector('input[name="pack"]:checked').value):9;
+const rows=kind==='emoji'?4:3,cols=3;
+statusBox.textContent='Creando una colección coherente de '+count+' stickers. La IA está dibujando todos los diseños juntos...';
+const blob=await generateWithAI(makePrompt(kind,detail,'',0,count),file);
+await splitStickerSheet(blob,cols,rows,count,base,kind);
+statusBox.textContent='¡Listo! Se han separado '+count+' stickers individuales para descargar.';
+}else{
+statusBox.textContent='Generando tu diseño con IA...';
+const blob=await generateWithAI(makePrompt(kind,detail,'',0,1),file);
+showCreated(blob,base+'_'+kind,kind);
+statusBox.textContent='¡Listo! Tu diseño está preparado para descargar.';
+}
+$('mis-creaciones').scrollIntoView({behavior:'smooth',block:'start'});
+}catch(e){statusBox.textContent='No se pudo completar la generación: '+e.message+'. Comprueba que el Worker esté implementado y tenga la vinculación AI.'}
+finally{button.disabled=false;button.textContent='GENERAR CON IA'}
+});;
 </script></body></html>
