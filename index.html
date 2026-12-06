@@ -7,18 +7,18 @@
 <header><div class="wrap head"><a class="brand" href="#inicio">VORTEX<span>R</span></a><nav><a href="#tienda">TIENDA</a><a href="#generador">CREAR</a><a href="#mis-creaciones">MIS CREACIONES</a></nav><a class="contact" href="#generador">ABRIR STUDIO</a></div></header>
 <main id="inicio"><section class="hero"><div class="wrap"><div class="eyebrow">VORTEXR STUDIO · CREACIÓN DIGITAL</div><h1>TU ESTILO.<br><span>TUS REGLAS.</span></h1><p>Crea emojis, avatares, stickers y banners desde una sola aplicación. Sube tu imagen, personaliza el diseño y descarga el resultado.</p><a class="btn" href="#tienda">EXPLORAR HERRAMIENTAS ↓</a></div></section>
 <section class="section wrap" id="tienda"><div class="sectionhead"><div class="kicker">CATÁLOGO VORTEXR</div><h2>¿QUÉ QUIERES CREAR?</h2><p>Elige una herramienta: todas funcionan dentro de VORTEXR Studio.</p></div><div class="products">
-<article class="product"><div class="art">😎🔥😂</div><div class="info"><h3>Emojis para Discord</h3><p>Convierte tu imagen en un pack de emojis con expresiones.</p><div class="price">5 emojis · 0,50 € / 10 · 1,00 €</div><a class="order tool-link" data-tool="emoji" href="#generador">CREAR EMOJIS ↓</a></div></article>
-<article class="product"><div class="art">🧑‍🎤</div><div class="info"><h3>Avatares personalizados</h3><p>Crea una foto de perfil cuadrada a partir de tu imagen.</p><div class="price">Diseño personalizado</div><a class="order tool-link" data-tool="avatar" href="#generador">CREAR AVATAR ↓</a></div></article>
-<article class="product"><div class="art">✨🐱💬</div><div class="info"><h3>Stickers personalizados</h3><p>Genera una colección de stickers con borde y texto.</p><div class="price">Packs personalizados</div><a class="order tool-link" data-tool="sticker" href="#generador">CREAR STICKERS ↓</a></div></article>
-<article class="product"><div class="art">🌀</div><div class="info"><h3>Banners y diseños</h3><p>Diseña un banner horizontal con tu imagen y tu texto.</p><div class="price">Diseño personalizado</div><a class="order tool-link" data-tool="banner" href="#generador">CREAR BANNER ↓</a></div></article>
+<article class="product"><div class="art">😎🔥😂</div><div class="info"><h3>Emojis para Discord</h3><p>Convierte tu imagen en un pack de emojis con expresiones.</p><div class="price">5 · 0,50 € / 10 · 1,00 € / 20 · 2,00 € / 40 · 3,00 €</div><a class="order tool-link" data-tool="emoji" href="#generador">CREAR EMOJIS ↓</a></div></article>
+<article class="product"><div class="art">🧑‍🎤</div><div class="info"><h3>Avatares personalizados</h3><p>Crea una foto de perfil cuadrada a partir de tu imagen.</p><div class="price">0,50 € por avatar</div><a class="order tool-link" data-tool="avatar" href="#generador">CREAR AVATAR ↓</a></div></article>
+<article class="product"><div class="art">✨🐱💬</div><div class="info"><h3>Stickers personalizados</h3><p>Genera una colección de stickers con borde y texto.</p><div class="price">0,50 € por sticker</div><a class="order tool-link" data-tool="sticker" href="#generador">CREAR STICKERS ↓</a></div></article>
+<article class="product"><div class="art">🌀</div><div class="info"><h3>Banners y diseños</h3><p>Diseña un banner horizontal con tu imagen y tu texto.</p><div class="price">0,50 € por banner</div><a class="order tool-link" data-tool="banner" href="#generador">CREAR BANNER ↓</a></div></article>
 </div></section>
 <section class="section lab" id="generador"><div class="wrap"><div class="sectionhead"><div class="kicker">VORTEXR CREATOR STUDIO</div><h2 id="toolHeading">CREA TU DISEÑO</h2><p>FLUX.2 transforma tu imagen con IA. Todo se crea aquí, dentro de VORTEXR Studio.</p></div>
 <div class="builder"><div class="panel"><h3>01 · PERSONALIZA</h3><label class="field" for="toolType">Herramienta</label><select id="toolType"><option value="emoji">Emojis para Discord</option><option value="avatar">Avatar personalizado</option><option value="sticker">Stickers personalizados</option><option value="banner">Banner personalizado</option></select>
 <label class="drop" for="photo"><img id="photoPreview" alt="Vista previa"><span id="uploadText">📤<br><strong>Selecciona tu imagen</strong><br><small>PNG, JPG o WEBP (máx. 10 MB)</small></span><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
 <label class="field" for="style">Estilo del diseño</label><select id="style"><option value="neon">Neón azul</option><option value="dark">Oscuro gaming</option><option value="light">Claro</option><option value="pink">Rosa brillante</option></select>
-<div id="packOptions"><label class="field">Tamaño del pack</label><div class="packs"><label class="pack"><input type="radio" name="pack" value="5" checked> <strong>5 emojis</strong><small>0,50 €</small></label><label class="pack"><input type="radio" name="pack" value="10"> <strong>10 emojis</strong><small>1,00 €</small></label></div></div>
+<div id="packOptions"><label class="field">Tamaño del pack</label><div class="packs"><label class="pack"><input type="radio" name="pack" value="5" checked> <strong>5 emojis</strong><small>0,50 €</small></label><label class="pack"><input type="radio" name="pack" value="10"> <strong>10 emojis</strong><small>1,00 €</small></label><label class="pack"><input type="radio" name="pack" value="20"> <strong>20 emojis</strong><small>2,00 €</small></label><label class="pack"><input type="radio" name="pack" value="40"> <strong>40 emojis</strong><small>3,00 €</small></label></div></div>
 <label class="field" for="idea">Texto o expresiones (opcional)</label><input id="idea" type="text" placeholder="Ej. feliz, enfadado, sorprendido...">
-<button class="btn" id="create" type="button" style="width:100%;margin-top:18px">GENERAR CON IA</button><div class="status" id="status" role="status"></div><p class="notice">La generación usa FLUX.2 mediante Cloudflare Workers AI. Cada imagen se envía al Worker para procesarla; no compartas imágenes privadas. Los packs de 5 o 10 emojis realizan varias generaciones y pueden consumir cuota o generar costes.</p></div>
+<button class="btn" id="create" type="button" style="width:100%;margin-top:18px">GENERAR CON IA</button><div class="status" id="status" role="status"></div><p class="notice">La generación usa FLUX.2 mediante Cloudflare Workers AI. Cada imagen se envía al Worker para procesarla; no compartas imágenes privadas. Cada emoji del pack se genera por separado para evitar recortes. Los packs grandes realizan muchas llamadas a la IA y pueden consumir cuota o generar costes. Los precios mostrados son informativos: todavía no hay pagos integrados en la web.</p></div>
 <div class="panel" id="mis-creaciones"><h3>02 · MIS CREACIONES</h3><p class="hint">Tus diseños aparecerán aquí. Pulsa DESCARGAR debajo de cada uno para guardar el PNG.</p><div class="previewgrid" id="previewGrid"><p class="hint">Todavía no has creado ningún diseño.</p></div><div class="tool-output" id="output"></div></div></div></div></section>
 <section class="section wrap"><div class="callout"><div class="kicker">VORTEXR STUDIO</div><h2>TU CREATIVIDAD, EN UN SOLO LUGAR</h2><p>Discord queda para la comunidad. Tus creaciones se hacen y descargan aquí.</p><a class="btn" href="#generador">EMPEZAR A CREAR ↑</a></div></section></main>
 <footer><div class="wrap foot"><span>© 2026 VORTEXR STUDIO</span><span>DISEÑO DIGITAL · GAMING · CREATIVIDAD</span></div></footer>
@@ -35,31 +35,13 @@ function showCreated(blob,name,kind){const url=URL.createObjectURL(blob),card=do
 function makePrompt(kind,detail,expression,index,total){
 const style=$('style').value;
 const styles={neon:'electric blue accents',dark:'dark premium gaming accents',light:'bright clean accents',pink:'vibrant pink accents'};
-const base='Use the uploaded photo as the identity reference. Keep the same recognizable person: preserve their main facial features, hairstyle, skin tone and distinctive clothing. Transform them into a polished anime/cartoon sticker illustration, not a photo filter and not a realistic photograph. Consistent character design, clean expressive line art, attractive professional digital illustration.';
+const base='Use the uploaded photo as the identity reference. Keep the same recognizable person, preserving their main facial features, hairstyle, skin tone and distinctive clothing. Transform the person into a polished original anime/cartoon digital illustration with clean expressive line art and professional sticker artwork.';
 if(kind==='emoji'||kind==='sticker'){
-const rows=kind==='emoji'?4:3,cols=3;
-const labels=kind==='emoji'?['HAPPY','ANGRY','SURPRISED','LAUGHING','SAD','WOW','GG','EXCITED','LOVE','SLEEPY','CRYING','COOL']:['HAPPY','LAUGHING','ANGRY','SURPRISED','SAD','LOVE','WOW','SLEEPY','COOL'];
-const chosen=detail?detail.split(',').map(s=>s.trim()).filter(Boolean).concat(labels).slice(0,rows*cols):labels;
-return base+' Create ONE clean contact sheet containing EXACTLY '+rows+' rows and '+cols+' columns ('+(rows*cols)+' stickers total). Every cell must contain the SAME character in a different clear facial expression or simple pose. Expressions in reading order: '+chosen.slice(0,rows*cols).join(', ')+'. Each sticker must be fully inside its own equal-sized cell, centered, head and shoulders, with a thick neat white die-cut sticker outline. Keep the same face, hair, outfit, proportions, line style and colors in all cells. Plain uniform very light background in every cell. No captions, no letters, no words, no logos, no extra people, no overlapping stickers, no decorative panels, no grid lines. Make the rows and columns evenly aligned so each cell can be cropped separately. '+(kind==='emoji'?'Discord emoji pack style, bold readable expressions.':'Premium digital sticker pack style, cute expressive anime/cartoon look.');
+const isEmoji=kind==='emoji';
+return base+' Create EXACTLY ONE finished '+(isEmoji?'Discord emoji':'digital sticker')+' of the person showing this expression: '+expression+'. Show the complete head and shoulders, fully inside the square canvas, with nothing cut off. Center the character with generous empty margin on every side. '+(isEmoji?'Make the face large, instantly readable at tiny Discord emoji size, with a transparent background if possible and no text.':'Make it a cute high-quality anime sticker with a thick clean white die-cut outline and transparent background if possible. No text or captions.')+' Keep the same character identity and outfit as the other designs in this pack. Do not create a sheet, collage, grid, multiple panels or multiple characters. '+(detail?'Extra direction: '+detail+'.':'');
 }
-if(kind==='avatar')return base+' Create a distinctive gaming profile avatar based on the uploaded person. '+styles[style]+'. Centered head and shoulders, polished anime/cartoon art, strong readable silhouette, square composition. '+(detail?'Optional small text: '+detail+'.':'No text.');
-return base+' Create a professional wide gaming channel banner inspired by the uploaded image. '+styles[style]+'. Place the subject on the right and leave clear space on the left. '+(detail?'Main text: '+detail+'.':'Main text: VORTEXR.')+' Wide landscape composition, no extra small text.';
-}
-async function splitStickerSheet(blob,cols,rows,count,baseName,kind){
-const bitmap=await createImageBitmap(blob),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-const cellW=bitmap.width/cols,cellH=bitmap.height/rows;
-for(let i=0;i<count;i++){
-const col=i%cols,row=Math.floor(i/cols);
-const insetX=cellW*0.055,insetY=cellH*0.055;
-const sx=Math.round(col*cellW+insetX),sy=Math.round(row*cellH+insetY);
-const sw=Math.round(cellW-2*insetX),sh=Math.round(cellH-2*insetY);
-canvas.width=512;canvas.height=512;ctx.clearRect(0,0,512,512);
-const scale=Math.min(480/sw,480/sh),dw=sw*scale,dh=sh*scale;
-ctx.drawImage(bitmap,sx,sy,sw,sh,(512-dw)/2,(512-dh)/2,dw,dh);
-const part=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('No se pudo separar un sticker')),'image/png'));
-showCreated(part,baseName+'_'+kind+'_'+String(i+1).padStart(2,'0'),kind);
-}
-bitmap.close();
+if(kind==='avatar')return base+' Create one distinctive gaming profile avatar based on the uploaded person. '+styles[style]+'. Centered head and shoulders, polished anime/cartoon art, strong readable silhouette, square composition. '+(detail?'Optional small text: '+detail+'.':'No text.')+' Do not crop the head.';
+return base+' Create one professional wide gaming channel banner inspired by the uploaded image. '+styles[style]+'. Place the subject on the right and leave clear space on the left. '+(detail?'Main text: '+detail+'.':'Main text: VORTEXR.')+' Wide landscape composition, no extra small text.';
 }
 $('create').addEventListener('click',async()=>{
 const file=photo.files&&photo.files[0];if(!file){statusBox.style.display='block';statusBox.textContent='Primero selecciona una imagen.';return}
@@ -67,15 +49,18 @@ const button=$('create');button.disabled=true;button.textContent='GENERANDO...';
 try{
 const kind=tool.value,detail=$('idea').value.trim(),base=safeName(detail||'vortexr');
 if(kind==='emoji'||kind==='sticker'){
-const expressions=detail?detail.split(',').map(s=>s.trim()).filter(Boolean):[];
-const count=kind==='emoji'?Number(document.querySelector('input[name="pack"]:checked').value):9;
-const rows=kind==='emoji'?4:3,cols=3;
-statusBox.textContent='Creando una colección coherente de '+count+' stickers. La IA está dibujando todos los diseños juntos...';
-const blob=await generateWithAI(makePrompt(kind,detail,'',0,count),file);
-await splitStickerSheet(blob,cols,rows,count,base,kind);
-statusBox.textContent='¡Listo! Se han separado '+count+' stickers individuales para descargar.';
+const count=kind==='emoji'?Number(document.querySelector('input[name="pack"]:checked').value):1;
+const emojiExpressions=['feliz','enfadado','sorprendido','riendo','triste','wow','GG','emocionado','amor','dormido','llorando','genial','confundido','guiñando un ojo','asustado','orgulloso','pensando','celebrando','aburrido','nervioso','riendo a carcajadas','serio','saludando','enamorado','cansado','impresionado','travieso','disgustado','confiado','fascinado','avergonzado','determinado','tranquilo','muriéndose de risa','con gafas de sol','mandando un beso','diciendo no','diciendo sí','victoria','gracias'];
+const stickerExpressions=['feliz','riendo','enfadado','sorprendido','triste','enamorado','asustado','dormido','guiñando un ojo'];
+const expressions=kind==='emoji'?emojiExpressions.slice(0,count):stickerExpressions;
+for(let i=0;i<expressions.length;i++){
+statusBox.textContent='Generando diseño '+(i+1)+' de '+expressions.length+': '+expressions[i]+'. No cierres esta página.';
+const blob=await generateWithAI(makePrompt(kind,detail,expressions[i],i,expressions.length),file);
+showCreated(blob,base+'_'+kind+'_'+String(i+1).padStart(2,'0'),kind);
+}
+statusBox.textContent='¡Listo! Se han creado '+expressions.length+' diseños individuales. Descarga cada PNG.';
 }else{
-statusBox.textContent='Generando tu diseño con IA...';
+statusBox.textContent='Generando tu '+(kind==='avatar'?'avatar':'banner')+' con IA...';
 const blob=await generateWithAI(makePrompt(kind,detail,'',0,1),file);
 showCreated(blob,base+'_'+kind,kind);
 statusBox.textContent='¡Listo! Tu diseño está preparado para descargar.';
@@ -83,5 +68,5 @@ statusBox.textContent='¡Listo! Tu diseño está preparado para descargar.';
 $('mis-creaciones').scrollIntoView({behavior:'smooth',block:'start'});
 }catch(e){statusBox.textContent='No se pudo completar la generación: '+e.message+'. Comprueba que el Worker esté implementado y tenga la vinculación AI.'}
 finally{button.disabled=false;button.textContent='GENERAR CON IA'}
-});;
+});
 </script></body></html>
