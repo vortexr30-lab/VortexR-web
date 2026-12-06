@@ -49,7 +49,7 @@ const button=$('create');button.disabled=true;button.textContent='GENERANDO...';
 try{
 const kind=tool.value,detail=$('idea').value.trim(),base=safeName(detail||'vortexr');
 if(kind==='emoji'||kind==='sticker'){
-const count=kind==='emoji'?Number(document.querySelector('input[name="pack"]:checked').value):1;
+const count=kind==='emoji'?Number(document.querySelector('input[name="pack"]:checked').value):9;
 const emojiExpressions=['feliz','enfadado','sorprendido','riendo','triste','wow','GG','emocionado','amor','dormido','llorando','genial','confundido','guiñando un ojo','asustado','orgulloso','pensando','celebrando','aburrido','nervioso','riendo a carcajadas','serio','saludando','enamorado','cansado','impresionado','travieso','disgustado','confiado','fascinado','avergonzado','determinado','tranquilo','muriéndose de risa','con gafas de sol','mandando un beso','diciendo no','diciendo sí','victoria','gracias'];
 const stickerExpressions=['feliz','riendo','enfadado','sorprendido','triste','enamorado','asustado','dormido','guiñando un ojo'];
 const expressions=kind==='emoji'?emojiExpressions.slice(0,count):stickerExpressions;
